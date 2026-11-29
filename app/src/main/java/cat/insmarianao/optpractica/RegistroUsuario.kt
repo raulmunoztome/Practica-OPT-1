@@ -1,6 +1,7 @@
 package cat.insmarianao.optpractica
 
 import android.os.Bundle
+import android.util.Patterns
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
@@ -41,9 +42,8 @@ class RegistroUsuario : AppCompatActivity() {
 
     fun crearUsuarioAction() {
 
-        val nombre: String? = if (nameNewUsuario.text.toString().trim()
-                .isEmpty()
-        ) null else nameNewUsuario.text.toString().trim()
+        val nombre: String? = if (nameNewUsuario.text.toString().trim().isEmpty()) null
+            else nameNewUsuario.text.toString().trim()
         val email = emailNewUsuario.text.toString().trim()
         val password = passNewUsuario.text.toString().trim()
 
@@ -59,7 +59,7 @@ class RegistroUsuario : AppCompatActivity() {
     }
 
     private fun checkForm(): Boolean {
-        if (emailNewUsuario.text.toString().isEmpty()) {
+        if (emailNewUsuario.text.toString().isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(emailNewUsuario.text.toString().trim()).matches()) {
             emailNewUsuario.error = getString(R.string.texto_email_obligatorio)
             return false
         }
@@ -82,9 +82,8 @@ class RegistroUsuario : AppCompatActivity() {
     private fun comprobarUsuarios() {
         val email = emailNewUsuario.text.toString().trim()
         val password = passNewUsuario.text.toString().trim()
-        val nombre: String? = if (nameNewUsuario.text.toString().trim()
-                .isEmpty()
-        ) null else nameNewUsuario.text.toString().trim()
+        val nombre: String? = if (nameNewUsuario.text.toString().trim().isEmpty()) null
+            else nameNewUsuario.text.toString().trim()
 
         auth.crearUsuario(this,nombre,password,email)
     }

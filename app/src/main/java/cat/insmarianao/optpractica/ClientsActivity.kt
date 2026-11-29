@@ -82,7 +82,7 @@ class ClientsActivity : AppCompatActivity() {
                 nomIng.error = getString(R.string.texto_nombre_ingrediente_oblg)
                 return false
             }
-            else if(cantidad.text.trim().isEmpty() || cantidad.text.trim().toString().toLong() == 0L){
+            else if((cantidad.text.toString().trim().toLongOrNull() ?: 0L) <= 0L){
                 cantidad.error = getString(R.string.texto_cantidad_ingrediente_oblg)
                 return false
             }
@@ -96,14 +96,9 @@ class ClientsActivity : AppCompatActivity() {
 
                 val fechaCaducidad = if (fechaCad.text.isNotBlank()) {
                     val fechaC = LocalDate.parse(fechaCad.text.toString(), formato)
+                    Timestamp(fechaC.atStartOfDay(ZoneId.systemDefault()).toEpochSecond(), 0)
+                } else null
 
-                    Timestamp(
-                        fechaC.atStartOfDay(ZoneId.systemDefault()).toEpochSecond(),
-                        0
-                    )
-                } else {
-                    null
-                }
 
                 val ingrediente = Ingrediente(
                     name = nomIng.text.toString(),
