@@ -7,6 +7,7 @@
     </style>
     <style name="ToolbarTitle" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
         <item name="android:textStyle">bold|italic</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
     </style>
 
     <style name="Theme.OPTpractica" parent="Base.Theme.OPTpractica" />

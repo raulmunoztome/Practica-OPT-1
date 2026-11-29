@@ -98,22 +98,13 @@ class IngredientesRepository {
 
         )
         db.collection("clients")
-            .document("$email")
-            .get()
-            .addOnSuccessListener { documento ->
-                db.collection("clients")
-                    .document("$email") // Fem servir l'email com a ID del document
-                    .set(client)
-                    .addOnSuccessListener {
-                        Log.d("Firestore", "Document saved with ID: $email")
-                    }
-                    .addOnFailureListener { e ->
-                        Log.w("Firestore", "Error adding document", e)
-                    }
-
+            .document(email) // Fem servir l'email com a ID del document
+            .set(client)
+            .addOnSuccessListener {
+                Log.d("Firestore", "Document saved with ID: $email")
             }
             .addOnFailureListener { e ->
-                Log.w("Firestore", "Error checking user", e)
+                Log.w("Firestore", "Error adding document", e)
             }
     }
 }

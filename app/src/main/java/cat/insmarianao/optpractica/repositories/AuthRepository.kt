@@ -46,6 +46,7 @@ class AuthRepository {
                     ingRepo.crearPrimerDocumento(nombre, email)
 
 
+
                 } else {
                     Log.e(TAG, context.getString(R.string.texto_error_usuario_creado), task.exception)
                     Toast.makeText(context,context.getString(R.string.texto_error_usuario_creado),
