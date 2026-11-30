@@ -55,4 +55,7 @@
         <item>Leftovers</item>
         <item>Other</item>
     </string-array>
+    <string name="texto_esperando_receta">One moment, please. Your perfect recipe is being created.</string>
+    <string name="texto_trabajando">In progress:</string>
+    <string name="solicitud_gemini">Create a recipe using the following ingredients. Assume that we have basic ingredients such as water, salt, sugar, etc. You must write it in Markdown format:</string>
 </resources>

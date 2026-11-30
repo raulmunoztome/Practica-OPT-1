@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Nevera 3000</string>
     <string name="btn_sumar_ingrediente">Añadir ingrediente</string>
     <string name="btn_limpiar">Limpiar</string>
@@ -53,4 +53,7 @@
         <item>Sobras</item>
         <item>Otros</item>
     </string-array>
+    <string name="texto_esperando_receta">Un momento porfavor, se está creando tu receta perfecta</string>
+    <string name="texto_trabajando">En progreso:</string>
+    <string name="solicitud_gemini">Hazme una receta con los siguientes ingredientes, sobreentiende que tenemos ingredientes básicos como : agua, sal, azucar... etc. Debes escribirla en formato markdowm.</string>
 </resources>

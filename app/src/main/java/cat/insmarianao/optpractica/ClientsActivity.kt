@@ -1,6 +1,7 @@
 
 package cat.insmarianao.optpractica
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -14,6 +15,7 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import cat.insmarianao.optpractica.adapters.IngredientesAdapter
@@ -29,6 +31,8 @@ import com.google.firebase.initialize
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import cat.insmarianao.optpractica.services.Gemini
+import kotlinx.coroutines.launch
 
 class ClientsActivity : AppCompatActivity() {
 
@@ -37,6 +41,7 @@ class ClientsActivity : AppCompatActivity() {
     private lateinit var authRepository: AuthRepository
     private lateinit var recyclerView: RecyclerView
     private lateinit var ingredientesAdapter: IngredientesAdapter
+    private var ingredientes: List<Ingrediente> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -169,10 +174,7 @@ class ClientsActivity : AppCompatActivity() {
             }
             datePicker.mostrarCalendario()
         }
-        Firebase.initialize(context = this)
-        Firebase.appCheck.installAppCheckProviderFactory(
-            DebugAppCheckProviderFactory.getInstance(),
-        )
+
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -199,7 +201,33 @@ class ClientsActivity : AppCompatActivity() {
             }
 
             R.id.menu_recetas -> {
-                // Funcionalidad de Gemini pendiente
+                val dialog = AlertDialog.Builder(this)
+                    .setTitle(getString(R.string.texto_trabajando))
+                    .setMessage(getString(R.string.texto_esperando_receta))
+                    .setCancelable(false)
+                    .create()
+
+                dialog.show()
+
+                lifecycleScope.launch {
+                    try {
+                        val respuesta = Gemini.generarReceta(ingredientes)
+                        dialog.dismiss()
+
+                        val intent = Intent(this@ClientsActivity, Gemini::class.java)
+                        intent.putExtra("respuesta", respuesta)
+                        startActivity(intent)
+
+                    } catch (e: Exception) {
+                        dialog.dismiss()
+                        Toast.makeText(
+                            this@ClientsActivity,
+                            "Error al generar la receta",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
+
                 true
             }
 
@@ -208,6 +236,7 @@ class ClientsActivity : AppCompatActivity() {
     }
 
     private fun pintarRecicleView(lista: List<Ingrediente>) {
+        ingredientes = lista
         Log.d("FIRESTORE", "${getString(R.string.texto_listaIng_actualizada_ok)} $lista")
         ingredientesAdapter.actualizarLista(lista)
     }
