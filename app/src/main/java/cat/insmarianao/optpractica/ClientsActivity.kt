@@ -21,7 +21,11 @@ import cat.insmarianao.optpractica.models.Ingrediente
 import cat.insmarianao.optpractica.repositories.AuthRepository
 import cat.insmarianao.optpractica.repositories.IngredientesRepository
 import cat.insmarianao.optpractica.utils.DatePickerHelper
+import com.google.firebase.Firebase
 import com.google.firebase.Timestamp
+import com.google.firebase.appcheck.appCheck
+import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
+import com.google.firebase.initialize
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -129,13 +133,8 @@ class ClientsActivity : AppCompatActivity() {
         }
 
         // Unidades y categorías:
-        val unidades = arrayOf(
-            "Kilogramos", "Gramos", "Litros", "Mililitros", "Unidades", "Packs"
-        )
-        val categoria = arrayOf(
-            "Fruit & Vegs", "Meat & Fish", "Dairy & Eggs", "Bakery & Bread",
-            "Grains & Pasta", "Sauces & Condiments", "Drinks", "Leftovers", "Other"
-        )
+        val unidades = resources.getStringArray(R.array.unidades_datos)
+        val categoria = resources.getStringArray(R.array.categorias_datos)
 
         // ADAPTER 1
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, unidades)
@@ -170,6 +169,10 @@ class ClientsActivity : AppCompatActivity() {
             }
             datePicker.mostrarCalendario()
         }
+        Firebase.initialize(context = this)
+        Firebase.appCheck.installAppCheckProviderFactory(
+            DebugAppCheckProviderFactory.getInstance(),
+        )
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

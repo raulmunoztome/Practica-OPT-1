@@ -34,4 +34,23 @@
     <string name="texto_listaIng_actualizada_ko">Error al actualizar la lista de ingredientes</string>
     <string name="texto_nombre_ingrediente_oblg">Nombre del ingrediente OBLIGATORIO</string>
     <string name="texto_cantidad_ingrediente_oblg">Cantidad mayor que 0 obligatoria</string>
+    <string-array name="unidades_datos">
+        <item>Kilogramos</item>
+        <item>Gramos</item>
+        <item>Litros</item>
+        <item>Mililitros</item>
+        <item>Unidades</item>
+        <item>Packs</item>
+    </string-array>
+    <string-array name="categorias_datos">
+        <item>Frutas y verduras</item>
+        <item>Carnes y pescados</item>
+        <item>Lácteos y huevos</item>
+        <item>Panadería y pan</item>
+        <item>Cereales y pasta</item>
+        <item>Salsas y condimentos</item>
+        <item>Bebidas</item>
+        <item>Sobras</item>
+        <item>Otros</item>
+    </string-array>
 </resources>
