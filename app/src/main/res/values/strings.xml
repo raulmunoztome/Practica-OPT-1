@@ -55,5 +55,12 @@
     </string-array>
     <string name="texto_esperando_receta">Un momento porfavor, se está creando tu receta perfecta</string>
     <string name="texto_trabajando">En progreso:</string>
-    <string name="solicitud_gemini">Hazme una receta con los siguientes ingredientes, sobreentiende que tenemos ingredientes básicos como : agua, sal, azucar... etc. Debes escribirla en formato markdowm.</string>
+    <string name="texto_error_receta">Error al crear la receta</string>
+    <string name="solicitud_gemini">
+    Crea una receta utilizando los ingredientes proporcionados, priorizando los que están más proximo a caducar, indicandolo en la receta.
+    Da por hecho que disponemos de ingredientes básicos como agua, sal, azúcar, aceite y condimentos habituales.
+    Escribe la receta en formato Markdown.
+    Incluye un título, una lista de ingredientes necesarios y las instrucciones de preparación paso a paso.
+    Utiliza encabezados, listas con viñetas y texto en negrita para facilitar la lectura.
+    </string>
 </resources>

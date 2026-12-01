@@ -211,7 +211,7 @@ class ClientsActivity : AppCompatActivity() {
 
                 lifecycleScope.launch {
                     try {
-                        val respuesta = Gemini.generarReceta(ingredientes)
+                        val respuesta = Gemini.generarReceta(this@ClientsActivity,ingredientes)
                         dialog.dismiss()
 
                         val intent = Intent(this@ClientsActivity, Gemini::class.java)

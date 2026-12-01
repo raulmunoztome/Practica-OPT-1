@@ -1,16 +1,19 @@
 
 package cat.insmarianao.optpractica.services
 
+import android.content.Context
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat.getString
 import cat.insmarianao.optpractica.R
 import cat.insmarianao.optpractica.models.Ingrediente
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
+import io.noties.markwon.Markwon
 
 class Gemini : AppCompatActivity() {
 
@@ -19,26 +22,26 @@ class Gemini : AppCompatActivity() {
 
     companion object {
 
-        suspend fun generarReceta(ingredientes: List<Ingrediente>): String {
+        suspend fun generarReceta(contexto: Context, ingredientes: List<Ingrediente>): String {
 
             val model = Firebase.ai(
                 backend = GenerativeBackend.googleAI()
             ).generativeModel("gemini-3.5-flash-lite")
 
             val listaIngredientes = ingredientes.joinToString("\n") {
-                "- ${it.name}: ${it.cantidad} ${it.unidad} (${it.categoria})"
+                val caducidad = it.expiration?.toDate()?.let {
+                    java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.getDefault()).format(it)
+                } ?: "Sin fecha de caducidad"
+
+                "- ${it.name}: ${it.cantidad} ${it.unidad} (${it.categoria}) - Caducidad: $caducidad"
             }
 
-            val prompt = """
-                Genera una receta utilizando estos ingredientes:
-
-                $listaIngredientes
-            """.trimIndent()
+            val prompt = "${contexto.getString(R.string.solicitud_gemini)} : $listaIngredientes"
 
             val respuesta = model.generateContent(prompt)
 
             return respuesta.text
-                ?: throw Exception("No se ha recibido ninguna receta")
+                ?: throw Exception(contexto.getString(R.string.texto_error_receta))
         }
     }
 
@@ -49,7 +52,10 @@ class Gemini : AppCompatActivity() {
         btnVolver = findViewById(R.id.btnVolver)
         recetaGemini = findViewById(R.id.recetaGemini)
 
-        recetaGemini.text = intent.getStringExtra("respuesta")
+        val respuesta = intent.getStringExtra("respuesta") ?: ""
+
+        val markwon = Markwon.create(this)
+        markwon.setMarkdown(recetaGemini, respuesta)
 
         btnVolver.setOnClickListener {
             finish()

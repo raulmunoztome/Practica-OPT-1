@@ -49,6 +49,7 @@ dependencies {
     implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-ai")
     implementation("com.google.firebase:firebase-appcheck-debug")
+    implementation("io.noties.markwon:core:4.6.2")
     // FirebaseUI Authentication
     implementation("com.firebaseui:firebase-ui-auth:9.0.0")
 }

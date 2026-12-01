@@ -57,5 +57,10 @@
     </string-array>
     <string name="texto_esperando_receta">One moment, please. Your perfect recipe is being created.</string>
     <string name="texto_trabajando">In progress:</string>
-    <string name="solicitud_gemini">Create a recipe using the following ingredients. Assume that we have basic ingredients such as water, salt, sugar, etc. You must write it in Markdown format:</string>
+    <string name="texto_error_receta">Recipe error</string>
+    <string name="solicitud_gemini">Create a recipe using the provided ingredients, prioritizing those that are closest to their expiration date and highlighting this in the recipe.
+Assume that we have basic ingredients such as water, salt, sugar, oil, and common seasonings.
+Write the recipe in Markdown format.
+Include a title, a list of required ingredients, and step-by-step preparation instructions.
+Use headings, bulleted lists, and bold text to make the recipe easier to read.</string>
 </resources>
