@@ -31,7 +31,7 @@ class Gemini : AppCompatActivity() {
             val listaIngredientes = ingredientes.joinToString("\n") {
                 val caducidad = it.expiration?.toDate()?.let {
                     java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.getDefault()).format(it)
-                } ?: "Sin fecha de caducidad"
+                } ?: contexto.getString(R.string.texto_sin_fecha)
 
                 "- ${it.name}: ${it.cantidad} ${it.unidad} (${it.categoria}) - Caducidad: $caducidad"
             }
