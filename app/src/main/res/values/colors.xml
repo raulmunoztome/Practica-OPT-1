@@ -1,5 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Colores originales -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Identidad azul -->
+    <color name="blue_primary">#1D9BF0</color>
+    <color name="blue_medium">#1877C9</color>
+    <color name="blue_deep">#155A96</color>
+    <color name="blue_light">#A9D7F5</color>
+    <color name="blue_soft">#D6ECFC</color>
+
+    <!-- Superficies -->
+    <color name="app_background">#F3F9FE</color>
+    <color name="app_card">#FFFFFF</color>
+
+    <!-- Textos -->
+    <color name="text_primary">#10283D</color>
+    <color name="text_secondary">#42627A</color>
+
+    <!-- Elementos secundarios -->
+    <color name="divider">#C7DDED</color>
+    <color name="icon_expiration">#1877C9</color>
+    <color name="error_color">#D64545</color>
 </resources>

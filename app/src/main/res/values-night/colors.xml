@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Identidad azul -->
+    <color name="blue_primary">#258BD1</color>
+    <color name="blue_medium">#1877C9</color>
+    <color name="blue_deep">#155A96</color>
+    <color name="blue_light">#8CCBFA</color>
+    <color name="blue_soft">#315675</color>
+
+    <!-- Superficies -->
+    <color name="app_background">#10283D</color>
+    <color name="app_card">#193B58</color>
+
+    <!-- Textos -->
+    <color name="text_primary">#F1F7FC</color>
+    <color name="text_secondary">#A8C4DA</color>
+
+    <!-- Elementos secundarios -->
+    <color name="divider">#315675</color>
+    <color name="icon_expiration">#8CCBFA</color>
+    <color name="error_color">#FF8585</color>
+</resources>
