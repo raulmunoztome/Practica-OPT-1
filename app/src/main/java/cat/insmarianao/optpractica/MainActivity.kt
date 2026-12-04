@@ -1,4 +1,3 @@
-
 package cat.insmarianao.optpractica
 
 import android.content.Intent

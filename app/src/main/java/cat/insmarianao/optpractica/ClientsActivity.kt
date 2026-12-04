@@ -1,4 +1,3 @@
-
 package cat.insmarianao.optpractica
 
 import android.app.AlertDialog
@@ -74,12 +73,20 @@ class ClientsActivity : AppCompatActivity() {
                 ingrediente,
                 onSuccess = {
                     Log.d("FIRESTORE", getString(R.string.texto_ingrediente_eliminado_ok))
-                    Toast.makeText(this, getString(R.string.texto_ingrediente_eliminado_ok), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        getString(R.string.texto_ingrediente_eliminado_ok),
+                        Toast.LENGTH_SHORT
+                    ).show()
                     actualizarIngredientes()
                 },
                 onFailure = { error ->
                     Log.e("FIRESTORE", getString(R.string.texto_ingrediente_eliminado_ko), error)
-                    Toast.makeText(this, getString(R.string.texto_ingrediente_eliminado_ko), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        getString(R.string.texto_ingrediente_eliminado_ko),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             )
         }
@@ -89,11 +96,10 @@ class ClientsActivity : AppCompatActivity() {
 
         //validaciones formulario ingredientes
         fun ingredienteCorrecto(): Boolean {
-            if(nomIng.text.trim().isEmpty()){
+            if (nomIng.text.trim().isEmpty()) {
                 nomIng.error = getString(R.string.texto_nombre_ingrediente_oblg)
                 return false
-            }
-            else if((cantidad.text.toString().trim().toLongOrNull() ?: 0L) <= 0L){
+            } else if ((cantidad.text.toString().trim().toLongOrNull() ?: 0L) <= 0L) {
                 cantidad.error = getString(R.string.texto_cantidad_ingrediente_oblg)
                 return false
             }
@@ -124,14 +130,22 @@ class ClientsActivity : AppCompatActivity() {
                     ingrediente,
                     onSuccess = {
                         Log.d("FIRESTORE", getString(R.string.texto_ingrediente_añadido_ok))
-                        Toast.makeText(this, getString(R.string.texto_ingrediente_añadido_ok), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            this,
+                            getString(R.string.texto_ingrediente_añadido_ok),
+                            Toast.LENGTH_SHORT
+                        ).show()
                         botonLimpiar.performClick()
                         //pintamos de nuevo la lista al añadir nuevo ingrediente
                         actualizarIngredientes()
                     },
                     onFailure = { error ->
                         Log.e("FIRESTORE", getString(R.string.texto_ingrediente_añadido_ko), error)
-                        Toast.makeText(this, getString(R.string.texto_ingrediente_añadido_ko), Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            this,
+                            getString(R.string.texto_ingrediente_añadido_ko),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
                 )
             }
@@ -212,7 +226,7 @@ class ClientsActivity : AppCompatActivity() {
 
                 lifecycleScope.launch {
                     try {
-                        val respuesta = Gemini.generarReceta(this@ClientsActivity,ingredientes)
+                        val respuesta = Gemini.generarReceta(this@ClientsActivity, ingredientes)
                         dialog.dismiss()
 
                         val intent = Intent(this@ClientsActivity, Gemini::class.java)

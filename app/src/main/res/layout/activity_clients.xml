@@ -39,13 +39,12 @@
 
             <Spinner
                 android:id="@+id/spinnerCategoria"
+                android:background="@drawable/spinner_background"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:layout_marginTop="12dp"
                 android:layout_marginEnd="8dp"
-                android:backgroundTint="?attr/colorPrimary"
-                android:popupBackground="?attr/colorSurface"
                 app:layout_constraintBottom_toBottomOf="@+id/fechaCaducidad"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.5"
@@ -63,41 +62,68 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/fechaCaducidad" />
 
-            <EditText
-                android:id="@+id/nombreIngrediente"
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputNombreLayout"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="10dp"
-                android:ems="10"
-                android:inputType="text"
                 android:hint="@string/campo_ingrediente"
-                android:textColor="?attr/colorOnSurface"
-                android:textColorHint="?attr/colorOnSurfaceVariant"
-                android:backgroundTint="?attr/colorPrimary"
+                app:boxBackgroundColor="?attr/colorSurface"
+                app:boxStrokeColor="?attr/colorPrimary"
+                app:hintTextColor="?attr/colorPrimary"
+                app:boxCornerRadiusTopStart="10dp"
+                app:boxCornerRadiusTopEnd="10dp"
+                app:boxCornerRadiusBottomStart="10dp"
+                app:boxCornerRadiusBottomEnd="10dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+                app:layout_constraintTop_toTopOf="parent">
 
-            <EditText
-                android:id="@+id/ingredientesCantidad"
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/nombreIngrediente"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textColorHint="?attr/colorOnSurfaceVariant" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/inputCantidadLayout"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="10dp"
-                android:ems="10"
                 android:hint="@string/campo_cantidad"
-                android:inputType="number"
-                android:textColor="?attr/colorOnSurface"
-                android:textColorHint="?attr/colorOnSurfaceVariant"
-                android:backgroundTint="?attr/colorPrimary"
+                app:boxBackgroundColor="?attr/colorSurface"
+                app:boxStrokeColor="?attr/colorPrimary"
+                app:hintTextColor="?attr/colorPrimary"
+                app:boxCornerRadiusTopStart="10dp"
+                app:boxCornerRadiusTopEnd="10dp"
+                app:boxCornerRadiusBottomStart="10dp"
+                app:boxCornerRadiusBottomEnd="10dp"
                 app:layout_constraintEnd_toStartOf="@+id/spinnerUnidades"
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/nombreIngrediente" />
+                app:layout_constraintTop_toBottomOf="@+id/inputNombreLayout">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/ingredientesCantidad"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ems="10"
+                    android:inputType="number"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textColorHint="?attr/colorOnSurfaceVariant" />
+
+            </com.google.android.material.textfield.TextInputLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView6"
@@ -127,16 +153,15 @@
                 android:id="@+id/spinnerUnidades"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:background="@drawable/spinner_background"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="12dp"
                 android:layout_marginEnd="8dp"
-                android:backgroundTint="?attr/colorPrimary"
-                android:popupBackground="?attr/colorSurface"
-                app:layout_constraintBottom_toBottomOf="@+id/ingredientesCantidad"
+                app:layout_constraintBottom_toBottomOf="@+id/inputCantidadLayout"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toEndOf="@+id/ingredientesCantidad"
-                app:layout_constraintTop_toBottomOf="@+id/nombreIngrediente" />
+                app:layout_constraintStart_toEndOf="@+id/inputCantidadLayout"
+                app:layout_constraintTop_toBottomOf="@+id/inputNombreLayout" />
 
             <EditText
                 android:id="@+id/fechaCaducidad"
@@ -155,7 +180,7 @@
                 app:layout_constraintHorizontal_bias="0.5"
                 app:layout_constraintHorizontal_chainStyle="packed"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/ingredientesCantidad" />
+                app:layout_constraintTop_toBottomOf="@+id/inputCantidadLayout" />
 
             <androidx.constraintlayout.widget.Barrier
                 android:id="@+id/barrier"

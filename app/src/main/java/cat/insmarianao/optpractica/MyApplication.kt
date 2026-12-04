@@ -12,6 +12,7 @@ import cat.insmarianao.optpractica.Env
 
 class MyApplication : Application() {
     private var DEBUG_TAG : String = "DEBUG APP->"
+    // ESTE ARCHIVO ME LO HA GENERADO AUTOMATICAMENTE AL HACER EL PROCESO DE APPCHECK DE FIREBASE
 
     override fun onCreate() {
         super.onCreate()
